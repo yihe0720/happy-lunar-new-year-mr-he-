@@ -150,6 +150,7 @@
 
     .stage{
       position:relative;
+      touch-action: none; /* allow smooth drag on mobile */
       width: min(1100px, 94vw);
       height: min(76vh, 760px);
       border-radius: 26px;
@@ -168,9 +169,12 @@
         height: 68vh;
         border-radius: 22px;
       }
-      .wire.w1{ width: 92%; height: 56%; }
-      .wire.w2{ width: 78%; height: 48%; }
-      .wire.w3{ width: 64%; height: 42%; }
+      .wire.w1{ width: 92%; height: 92%; }
+      .wire.w2{ width: 72%; height: 72%; }
+      .wire.w3{ width: 56%; height: 56%; }
+    .wire, .spark{ pointer-events:none; }
+    canvas#nebula{ pointer-events:none; }
+
       .legend{
         max-width: 92vw;
         padding: 10px 12px;
@@ -635,7 +639,21 @@
         ctx.fillStyle = `rgba(255,255,255,${alpha})`;
         ctx.fill();
       }
-      requestAnimationFrame(draw);
+      // Mobile throttling to reduce jank
+      const isMobileDraw = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
+      if(isMobileDraw){
+        const now = performance.now();
+        if(!window.__lastDrawTs) window.__lastDrawTs = 0;
+        const dt = now - window.__lastDrawTs;
+        if(dt >= 33){ // ~30fps
+          window.__lastDrawTs = now;
+          requestAnimationFrame(draw);
+        }else{
+          setTimeout(()=>requestAnimationFrame(draw), 33 - dt);
+        }
+      }else{
+        requestAnimationFrame(draw);
+      }
     }
 
     // ---------- Universe ----------
@@ -798,9 +816,17 @@
       const spread = isMobile ? 1.18 : 1.0;   // bigger spheroid radii => less crowding
       const sizeScale = isMobile ? Math.max(0.62, Math.min(0.78, minDim / 880)) : 1.0;
 
-      const a = rect.width  * 0.28 * spread;
-      const b = rect.height * 0.18 * spread;
-      const c = rect.width  * 0.36 * spread;
+      let a = rect.width  * 0.28 * spread;
+      let b = rect.height * 0.18 * spread;
+      let c = rect.width  * 0.36 * spread;
+
+      // Mobile: use a rounder "galaxy" volume (avoid spindle shape on tall screens)
+      if(isMobile){
+        const r0 = minDim * 0.36 * spread;      // base radius by smaller side
+        a = r0 * 0.98;                          // x radius
+        b = r0 * 0.92;                          // y radius (slightly flatter)
+        c = r0 * 0.98;                          // z radius
+      }
 
       const pts = fibonacciPoints(NODES.length);
       const mapped = pts.map((p, i)=>{
@@ -929,8 +955,10 @@ sphere.addEventListener('click', (e)=>{
     function tick(){
       ry += vy;
       rx += vx;
-      vx *= 0.92;
-      vy *= 0.92;
+      const isMobileTick = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
+      const damp = isMobileTick ? 0.90 : 0.92;
+      vx *= damp;
+      vy *= damp;
       rx = clamp(rx, -30, 55);
       if(Math.abs(vx)+Math.abs(vy) < 0.03){
         vx=vy=0; raf=null; return;
@@ -946,22 +974,39 @@ sphere.addEventListener('click', (e)=>{
       vx=vy=0;
       if(raf){ cancelAnimationFrame(raf); raf=null; }
     });
-    stage.addEventListener('pointermove', (e)=>{
-      if(!dragging) return;
-      const dx = e.clientX-lastX;
-      const dy = e.clientY-lastY;
-      lastX=e.clientX; lastY=e.clientY;
+    // Smooth drag (rAF throttling) to avoid jank on mobile
+    let pDx = 0, pDy = 0, dragRaf = null;
+    function flushDrag(){
+      dragRaf = null;
+      if(!dragging) { pDx = pDy = 0; return; }
+
+      const dx = pDx, dy = pDy;
+      pDx = pDy = 0;
 
       const dRy = dx*0.16;
       const dRx = -dy*0.12;
 
-      ry += dRy;
+      ry = ((ry + dRy + 540) % 360) - 180;
       rx = clamp(rx + dRx, -30, 55);
 
       vy = dRy;
       vx = dRx;
 
       apply();
+    }
+
+    stage.addEventListener('pointermove', (e)=>{
+      if(!dragging) return;
+      const dx = e.clientX-lastX;
+      const dy = e.clientY-lastY;
+      lastX=e.clientX; lastY=e.clientY;
+
+      pDx += dx;
+      pDy += dy;
+
+      if(!dragRaf){
+        dragRaf = requestAnimationFrame(flushDrag);
+      }
     });
     stage.addEventListener('pointerup', (e)=>{
       dragging=false;
