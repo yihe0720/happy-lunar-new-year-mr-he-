@@ -161,6 +161,25 @@
       touch-action:none;
     }
 
+    /* Mobile tuning: keep the universe spacious and elegant */
+    @media (max-width: 520px){
+      .stage{
+        width: 94vw;
+        height: 68vh;
+        border-radius: 22px;
+      }
+      .wire.w1{ width: 92%; height: 56%; }
+      .wire.w2{ width: 78%; height: 48%; }
+      .wire.w3{ width: 64%; height: 42%; }
+      .legend{
+        max-width: 92vw;
+        padding: 10px 12px;
+      }
+      .legend h1{ font-size: 16px; }
+      .legend p{ font-size: 12px; }
+    }
+
+
     /* galaxy core + ribbons (kept subtle) */
     .stage::before{
       content:"";
@@ -772,13 +791,21 @@
       [...universe.querySelectorAll('.anchor,.spark')].forEach(el=>el.remove());
 
       const rect = stage.getBoundingClientRect();
-      const a = rect.width * 0.28;
-      const b = rect.height * 0.18;
-      const c = rect.width * 0.36;
+
+      // Responsive layout: on small screens, spread nodes a bit more and shrink planets
+      const minDim = Math.min(rect.width, rect.height);
+      const isMobile = minDim < 720;
+      const spread = isMobile ? 1.18 : 1.0;   // bigger spheroid radii => less crowding
+      const sizeScale = isMobile ? Math.max(0.62, Math.min(0.78, minDim / 880)) : 1.0;
+
+      const a = rect.width  * 0.28 * spread;
+      const b = rect.height * 0.18 * spread;
+      const c = rect.width  * 0.36 * spread;
 
       const pts = fibonacciPoints(NODES.length);
       const mapped = pts.map((p, i)=>{
-        const jx = r(-0.05, 0.05), jy = r(-0.05, 0.05), jz = r(-0.05, 0.05);
+        const jAmp = isMobile ? 0.032 : 0.05;
+        const jx = r(-jAmp, jAmp), jy = r(-jAmp, jAmp), jz = r(-jAmp, jAmp);
         const x = (p.x + jx) * a;
         const y = (p.y + jy) * b;
         const z = (p.z + jz) * c;
@@ -813,7 +840,11 @@
         if(rr > 0.83){ s = 136; fs = 15; }
         else if(rr > 0.45){ s = 118; fs = 14; }
         else { s = 94; fs = 13; }
-        s += Math.round(r(-6, 6));
+
+        // Responsive sizing (mobile-friendly)
+        s = Math.round((s + r(-6, 6)) * sizeScale);
+        fs = Math.max(11, Math.round(fs * (isMobile ? 0.92 : 1)));
+
         sphere.style.setProperty('--s', s+'px');
         sphere.style.setProperty('--fs', fs+'px');
 
