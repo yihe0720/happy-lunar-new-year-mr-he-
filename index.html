@@ -1,0 +1,801 @@
+<!-- ============================================================
+  文件名: index11.txt （保存后改名为 index.html 即可打开）
+  功能: 春节礼物网页两页 - Page1（精致增强版）+ Page2占位
+  资源: 图片请放同文件夹：春节快乐.jpg
+  已实现: A1 A2 A3 B3 C1 C3 C4 D3 E2
+============================================================ -->
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>春节快乐 · 何老师</title>
+
+  <style>
+    /* =========================================================
+       0) 变量与基础
+       ========================================================= */
+    :root{
+      --red1:#b10000;
+      --red2:#ff2a2a;
+
+      --gold:#ffd56a;
+      --gold2:#ffbf2f;
+
+      --shadow: rgba(0,0,0,.18);
+      --glass: rgba(255,255,255,.10);
+
+      --pink1:#ff6fb3;
+      --pink2:#d07cff;
+      --purple1:#a56bff;
+      --purple2:#ff7ad9;
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:#fff;
+      overflow-x:hidden;
+
+      /* 红色呼吸背景 */
+      background: radial-gradient(circle at 30% 20%, #ff4d4d 0%, var(--red2) 35%, var(--red1) 100%);
+      background-size: 160% 160%;
+      animation: breathe 7s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes breathe{
+      0%{ background-position: 10% 20%; filter: saturate(1.05); }
+      50%{ background-position: 90% 80%; filter: saturate(1.18); }
+      100%{ background-position: 10% 20%; filter: saturate(1.05); }
+    }
+
+    .wrap{
+      width:min(920px, 92vw);
+      margin: 0 auto;
+      padding: 22px 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       A3) 背景暗纹剪纸（极淡，不抢戏）
+       思路：用 repeating-linear-gradient 做“回纹感”细格 + 轻微点纹
+       ========================================================= */
+    .paper-cut{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .10;               /* 很淡 */
+      mix-blend-mode: soft-light; /* 更柔和 */
+      background:
+        repeating-linear-gradient(90deg, rgba(255,213,106,.18) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(0deg,  rgba(255,213,106,.14) 0 1px, transparent 1px 34px),
+        radial-gradient(circle, rgba(255,213,106,.18) 1px, transparent 2px);
+      background-size: auto, auto, 56px 56px;
+      background-position: 0 0, 0 0, 18px 20px;
+      filter: blur(.2px);
+    }
+
+    /* 轻量星点层（保留一点节日空气感） */
+    .sparkle{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        radial-gradient(circle, rgba(255,213,106,.55) 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,213,106,.28) 1px, transparent 2px);
+      background-size: 38px 38px, 66px 66px;
+      background-position: 10px 12px, 25px 30px;
+      mix-blend-mode: screen;
+      animation: floaty 10s ease-in-out infinite;
+    }
+    @keyframes floaty{
+      0%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+      100%{ transform: translateY(0); }
+    }
+
+    /* =========================================================
+       顶部灯笼条（无摆动）
+       B3) 绳子微小流光点点：用伪元素做“星点闪烁”
+       ========================================================= */
+    .lantern-bar{
+      width: min(860px, 92vw);
+      margin: 10px auto 0;
+      position: relative;
+      padding: 18px 0 10px;
+      user-select:none;
+      text-shadow: 0 6px 18px var(--shadow);
+    }
+
+    .lantern-rope{
+      width: 100%;
+      height: 2px;
+      margin: 0 auto;
+      background: linear-gradient(90deg,
+        rgba(255,213,106,.10),
+        rgba(255,213,106,.92),
+        rgba(255,213,106,.10)
+      );
+      box-shadow: 0 6px 18px rgba(0,0,0,.12);
+      border-radius: 99px;
+      position: relative;
+      overflow: visible;
+    }
+
+    /* 绳子上的固定装饰（淡） */
+    .lantern-rope::after{
+      content: "✦ · ✧ · ✦ · ✧ · ✦";
+      position: absolute;
+      left: 50%;
+      top: -16px;
+      transform: translateX(-50%);
+      font-size: 14px;
+      color: rgba(255, 232, 170, .90);
+      letter-spacing: .55em;
+      white-space: nowrap;
+      opacity: .85;
+    }
+
+    /* B3：微小流光点点（两个小光点，慢慢闪） */
+    .lantern-rope::before{
+      content: "";
+      position: absolute;
+      left: 10%;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: radial-gradient(circle, rgba(255,243,200,1) 0%, rgba(255,243,200,.0) 70%);
+      filter: blur(.2px);
+      opacity: .0;
+      animation: ropeTwinkle 4.8s ease-in-out infinite;
+    }
+
+    @keyframes ropeTwinkle{
+      0%   { transform: translateX(0);   opacity: 0; }
+      10%  { opacity: .85; }
+      22%  { opacity: 0; }
+      55%  { transform: translateX(520px); opacity: 0; }
+      65%  { opacity: .75; }
+      78%  { opacity: 0; }
+      100% { transform: translateX(0); opacity: 0; }
+    }
+
+    .lanterns{
+      display:flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: -10px;
+      padding: 0 6px;
+    }
+
+    .lantern-item{
+      width: 120px;
+      display:flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hang{
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+      color: rgba(255, 232, 170, .9);
+      font-size: 14px;
+      letter-spacing: .10em;
+      line-height: 1;
+    }
+
+    .lantern-emoji{
+      font-size: clamp(26px, 5vw, 38px);
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.22));
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       主体卡片
+       A1：福字水印
+       A2：金粉微光边缘（流动）
+       ========================================================= */
+    .card{
+      margin: 18px auto 0;
+      padding: clamp(16px, 3.4vw, 26px);
+      border-radius: 22px;
+      background: var(--glass);
+      position: relative;
+      isolation: isolate; /* 让伪元素层级更可控 */
+      box-shadow: 0 14px 36px rgba(0,0,0,.18);
+      backdrop-filter: blur(6px);
+
+      /* 基础细边 */
+      border: 1px solid rgba(255, 213, 106, .18);
+      overflow: hidden;
+    }
+
+    /* A2：金粉微光边缘（用伪元素做“流动金边”） */
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 24px;
+      padding: 2px;
+
+      background: conic-gradient(
+        from 180deg,
+        rgba(255,213,106,.00),
+        rgba(255,213,106,.60),
+        rgba(255,122,217,.35),
+        rgba(255,213,106,.55),
+        rgba(255,213,106,.00)
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+
+      opacity: .55;
+      filter: blur(.25px);
+      animation: goldEdge 5.6s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes goldEdge{
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* A1：福字水印（极淡） */
+    .card::after{
+      content:"福";
+      position:absolute;
+      right: 18px;
+      bottom: 8px;
+      font-size: clamp(96px, 18vw, 168px);
+      font-weight: 900;
+      color: rgba(255, 233, 170, .12);
+      transform: rotate(-10deg);
+      z-index: 0;
+      pointer-events: none;
+      letter-spacing: .12em;
+      filter: blur(.1px);
+    }
+
+    /* 卡片内内容置于最上层 */
+    .card > *{
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       C1：文字入场（标题 + 第二段轻微上浮淡入）
+       ========================================================= */
+    .enter{
+      opacity: 0;
+      transform: translateY(10px);
+      animation: riseIn .45s ease-out forwards;
+    }
+    .enter.delay{
+      animation-delay: .10s;
+    }
+    @keyframes riseIn{
+      to{ opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       文字样式：分层美化
+       ========================================================= */
+    .title{
+      font-size: clamp(20px, 4.7vw, 34px);
+      line-height: 1.62;
+      margin: 6px 0 8px;
+      font-weight: 900;
+      letter-spacing: .02em;
+    }
+
+    /* 粉紫系渐变字（无边框） */
+    .grad-text{
+      background: linear-gradient(90deg, var(--pink1), var(--pink2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+      padding: 0 2px;
+      text-shadow: 0 10px 22px rgba(0,0,0,.10);
+      white-space: nowrap;
+    }
+    .grad-text.alt{
+      background: linear-gradient(90deg, var(--purple1), var(--purple2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* C3：经院男神大帅哥 -> 烫金印章感（细纹理 + 光泽） */
+    .hero-badge{
+      display:inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,213,106,.62);
+      color: rgba(255, 250, 235, .98);
+      font-weight: 950;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0,0,0,.22);
+      box-shadow: 0 12px 22px rgba(0,0,0,.12);
+
+      /* 金箔底：渐变 + 细噪点纹理（纯CSS） */
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%),
+        linear-gradient(180deg, rgba(255,213,106,.32), rgba(255,191,47,.18)),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, rgba(255,255,255,0) 2px 6px);
+    }
+
+    /* C4：何召鹏教授 -> 彩虹呼吸升级（流动+亮度呼吸，柔和） */
+    .rainbow-breathe{
+      display:inline-block;
+      font-size: 1.14em;
+      font-weight: 980;
+      padding: 0 2px;
+
+      background: linear-gradient(90deg,
+        #ff5a5f, #ffa73a, #ffe066, #6dff8a, #4dd6ff, #7c5cff, #ff61d8
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      animation: rainbowFlow 2.8s ease-in-out infinite;
+      text-shadow: 0 10px 24px rgba(0,0,0,.10);
+      white-space: nowrap;
+    }
+
+    @keyframes rainbowFlow{
+      0%   { background-position: 0% 50%;   filter: saturate(1.05) brightness(1.00); transform: scale(1.00); }
+      50%  { background-position: 100% 50%; filter: saturate(1.30) brightness(1.10); transform: scale(1.03); }
+      100% { background-position: 0% 50%;   filter: saturate(1.05) brightness(1.00); transform: scale(1.00); }
+    }
+
+    .subtle{ opacity: .92; }
+
+    .para{
+      font-size: clamp(15px, 3.4vw, 20px);
+      line-height: 1.78;
+      margin: 10px 0;
+      color: rgba(255,255,255,.96);
+    }
+
+    .soft-pill{
+      display:inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 122, 217, .18);
+      color: rgba(255, 240, 252, .98);
+      font-weight: 850;
+    }
+
+    .gold-tag{
+      display:inline-block;
+      padding: 2px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,213,106,.45);
+      background: rgba(255,213,106,.10);
+      color: rgba(255, 247, 230, .98);
+      font-weight: 850;
+    }
+
+    .glow-underline{
+      font-weight: 900;
+      color: rgba(255, 235, 190, .98);
+      padding: 0 2px;
+      background: linear-gradient(transparent 62%, rgba(255, 191, 47, .24) 62%);
+      border-radius: 6px;
+    }
+
+    /* =========================================================
+       图片与 D3：祝福泡泡轻飘
+       ========================================================= */
+    .img-box{
+      margin: 16px auto 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position: relative;
+      width: fit-content;
+    }
+
+    .festival-image{
+      width: min(360px, 78vw);
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.22);
+      border: 1px solid rgba(255,213,106,.30);
+      background: rgba(255,255,255,.08);
+    }
+
+    /* D3：小泡泡层（不挡图片，不影响点击按钮） */
+    .bubbles{
+      position:absolute;
+      inset: -18px -22px -18px -22px;
+      pointer-events:none;
+    }
+
+    .bubble{
+      position:absolute;
+      font-size: 18px;
+      opacity: .0;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,.12));
+      animation: bubbleFloat 6.4s ease-in-out infinite;
+    }
+
+    .bubble.b1{ left: -6px;  top: 18px;  animation-delay: .2s; }
+    .bubble.b2{ right: -8px; top: 38px;  animation-delay: 1.2s; }
+    .bubble.b3{ right: 18px; bottom: -6px; animation-delay: 2.0s; }
+
+    @keyframes bubbleFloat{
+      0%   { transform: translateY(8px) scale(.98); opacity: 0; }
+      12%  { opacity: .85; }
+      55%  { transform: translateY(-10px) scale(1.03); opacity: .92; }
+      85%  { opacity: .0; }
+      100% { transform: translateY(8px) scale(.98); opacity: 0; }
+    }
+
+    /* =========================================================
+       按钮与 E2：按下弹性
+       ========================================================= */
+    .btn-row{
+      margin-top: 18px;
+      display:flex;
+      justify-content:center;
+      position: relative;
+    }
+
+    .next-button{
+      padding: 12px 28px;
+      font-size: clamp(15px, 3.4vw, 18px);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(180deg, var(--gold), var(--gold2));
+      color: #7a0000;
+      font-weight: 950;
+      box-shadow: 0 14px 28px rgba(0,0,0,.18);
+      transition: transform .18s ease, filter .18s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .next-button:hover{
+      transform: translateY(-2px) scale(1.04);
+      filter: brightness(1.03);
+    }
+
+    /* E2：按下弹性（轻缩） */
+    .next-button:active{
+      transform: translateY(0px) scale(0.97);
+      filter: brightness(0.98);
+    }
+
+    /* =========================================================
+       署名
+       ========================================================= */
+    .signature{
+      margin-top: 14px;
+      text-align: right;
+      font-size: clamp(14px, 3.2vw, 18px);
+      line-height: 1.55;
+      color: rgba(255,255,255,.92);
+    }
+    .signature .from{ opacity: .9; }
+    .signature .name{
+      font-weight: 900;
+      color: rgba(255, 244, 230, .98);
+    }
+
+    /* =========================================================
+       点击按钮的轻微烟花粒子（保留）
+       ========================================================= */
+    .confetti{
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.95;
+      transform: translate(-50%, -50%);
+      animation: pop 850ms ease-out forwards;
+      box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    }
+    @keyframes pop{
+      0%{ transform: translate(-50%, -50%) scale(1); opacity: 0.95; }
+      100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.85); opacity: 0; }
+    }
+
+    /* Page2 占位隐藏 */
+    #page2{ display:none; }
+  </style>
+</head>
+
+<body>
+  <!-- A3 背景暗纹剪纸层 -->
+  <div class="paper-cut"></div>
+
+  <!-- 轻量星点层 -->
+  <div class="sparkle"></div>
+
+  <!-- =========================
+       Page 1
+       ========================= -->
+  <section id="page1">
+    <div class="wrap">
+
+      <!-- 顶部灯笼条：更美观 + 不摆动 + B3流光 -->
+      <div class="lantern-bar" aria-label="红灯笼条">
+        <div class="lantern-rope"></div>
+        <div class="lanterns">
+          <div class="lantern-item">
+            <div class="hang">│ · · ·</div>
+            <div class="lantern-emoji">🏮</div>
+          </div>
+          <div class="lantern-item">
+            <div class="hang">│ · · ·</div>
+            <div class="lantern-emoji">🏮</div>
+          </div>
+          <div class="lantern-item">
+            <div class="hang">│ · · ·</div>
+            <div class="lantern-emoji">🏮</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主体卡片 -->
+      <div class="card">
+
+        <!-- C1：入场动画 -->
+        <div class="title enter">
+          ㊗️
+          <span class="grad-text">最有理论洞察力</span>的、
+          <span class="grad-text alt">最受学生欢迎</span>的、
+          <span class="grad-text">最棒</span>的
+          <span class="hero-badge">经院男神大帅哥</span>
+          <span class="rainbow-breathe">何召鹏教授</span>
+          春节快乐！
+          <span class="subtle">！！😻😻😻</span>
+        </div>
+
+        <!-- C1：第二段也轻微入场（稍延迟） -->
+        <div class="para enter delay">
+          下面一页是我做的
+          <span class="soft-pill">“我眼中的何老师——一个性格小宇宙”</span>，
+          <span class="gold-tag">有交互效果哦</span>，
+          您可以用手
+          <span class="glow-underline">划划、点点</span>
+          看！！
+          <span class="subtle">🫰🫰🫰🩷🩷🩷 (≧∇≦)/</span>
+        </div>
+
+        <!-- 图片 + D3泡泡 -->
+        <div class="img-box">
+          <img class="festival-image" src="春节快乐.jpg" alt="春节快乐">
+          <div class="bubbles" aria-hidden="true">
+            <span class="bubble b1">✨</span>
+            <span class="bubble b2">🩷</span>
+            <span class="bubble b3">✨</span>
+          </div>
+        </div>
+
+        <!-- 下一页按钮（保留烟花粒子 + E2按下弹性） -->
+        <div class="btn-row">
+          <button id="nextBtn" class="next-button">下一页 ➜</button>
+        </div>
+
+        <!-- 署名 -->
+        <div class="signature">
+          <div class="from">from</div>
+          <div class="name">您的忠实铁粉小何同学</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       Page 2 占位
+       ========================= -->
+  <section id="page2">
+    <!-- 这里之后我们写性格小宇宙 -->
+  </section>
+
+  <!-- =========================================================
+       JS：点击按钮 => 轻微烟花粒子 => 切换到 Page2
+       ========================================================= -->
+  <script>
+    function popConfettiFromElement(el){
+      const rect = el.getBoundingClientRect();
+      const x0 = rect.left + rect.width / 2;
+      const y0 = rect.top  + rect.height / 2;
+
+      const count = 18;
+      const colors = ["#ffd56a", "#ffbf2f", "#ffd1dc", "#ffe6a6", "#ff7aa2"];
+
+      for(let i=0;i<count;i++){
+        const p = document.createElement("span");
+        p.className = "confetti";
+        p.style.left = x0 + "px";
+        p.style.top  = y0 + "px";
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist  = 40 + Math.random() * 55;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - (18 + Math.random()*18);
+
+        p.style.setProperty("--dx", dx + "px");
+        p.style.setProperty("--dy", dy + "px");
+
+        const size = 5 + Math.random()*4;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+
+        document.body.appendChild(p);
+        setTimeout(()=> p.remove(), 900);
+      }
+    }
+
+    function goToPage2(){
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.addEventListener("click", () => {
+      popConfettiFromElement(nextBtn);
+      setTimeout(goToPage2, 280);
+    });
+  </script>
+
+
+<script>
+/* ====== 跳转到第二页（独立文件版）======
+   说明：把本文件命名为 index.html，把第二页命名为 universe.html，
+   并放在同一个文件夹里即可跳转。
+*/
+(function(){
+  function toNext(){
+    // 直接跳转到第二页
+    window.location.href = "universe.html";
+  }
+
+  // 1) 优先绑定 id=nextBtn
+  var btn = document.getElementById("nextBtn");
+  if(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      toNext();
+    }, {passive:false});
+  }
+
+  // 2) 兼容：如果按钮没有 id，但文案包含“下一页”，也兜底绑定一次
+  var candidates = Array.from(document.querySelectorAll("button, a, .btn"));
+  candidates.forEach(function(el){
+    var t = (el.textContent || "").trim();
+    if(t === "下一页" || t.includes("下一页")){
+      el.addEventListener("click", function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        toNext();
+      }, {passive:false});
+    }
+  });
+})();
+</script>
+
+
+<!-- ====== 音乐播放（可自动播放；如被浏览器拦截，会提示轻点开启）====== -->
+<style>
+  .musicHint {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.20);
+    border: 1px solid rgba(255,255,255,.26);
+    backdrop-filter: blur(10px);
+    color: rgba(255,255,255,.92);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .02em;
+    box-shadow: 0 18px 60px rgba(0,0,0,.18);
+    display: none;
+    user-select: none;
+  }
+  body.page2 .musicHint {
+    color: rgba(42,28,20,.84);
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(120,85,60,.16);
+  }
+</style>
+
+<audio id="bgm" preload="auto" loop playsinline>
+  <source src="新岁和鸣.mp3" type="audio/mpeg" />
+</audio>
+<div class="musicHint" id="musicHint">🎧 轻点屏幕开启配乐 (๑•̀ㅂ•́)و✧</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = "gift_music_target";
+  const audio = document.getElementById("bgm");
+  const hint  = document.getElementById("musicHint");
+
+  function showHint(){ if(hint) hint.style.display = "inline-flex"; }
+  function hideHint(){ if(hint) hint.style.display = "none"; }
+
+  async function tryAutoPlay() {
+    if(!audio) return;
+    audio.volume = 0.72;
+    audio.muted = false;
+    try {
+      await audio.play();
+      hideHint();
+    } catch(e1) {
+      try {
+        audio.muted = true;
+        await audio.play();
+        showHint();
+      } catch(e2) {
+        showHint();
+      }
+    }
+  }
+
+  function unlock() {
+    if(!audio) return;
+    audio.muted = false;
+    audio.volume = 0.72;
+    audio.play().catch(()=>{});
+    hideHint();
+    window.removeEventListener("pointerdown", unlock, true);
+    window.removeEventListener("touchstart", unlock, true);
+    window.removeEventListener("click", unlock, true);
+  }
+
+  const target = sessionStorage.getItem(STORAGE_KEY);
+  if(target && audio && audio.querySelector("source")) {
+    const srcEl = audio.querySelector("source");
+    if(srcEl.getAttribute("src") !== target) {
+      srcEl.setAttribute("src", target);
+      audio.load();
+    }
+    sessionStorage.removeItem(STORAGE_KEY);
+  }
+
+  tryAutoPlay();
+
+  window.addEventListener("pointerdown", unlock, true);
+  window.addEventListener("touchstart", unlock, true);
+  window.addEventListener("click", unlock, true);
+
+  // page1: mark next track
+  const nextBtn = document.getElementById("nextBtn");
+  function markNextTrack(){ sessionStorage.setItem("gift_music_target", "新岁微光.mp3"); }
+  if(nextBtn) {
+    nextBtn.addEventListener("click", markNextTrack, true);
+    nextBtn.addEventListener("pointerdown", markNextTrack, true);
+    nextBtn.addEventListener("touchstart", markNextTrack, true);
+  }
+})();
+</script>
+
+</body>
+</html>

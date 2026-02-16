@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>我眼中的何老师——一个性格小宇宙</title>
+  <style>
+    :root{
+      --bg0:#f8f2e8;
+      --bg1:#f3e7d8;
+      --ink:#2a1c14;
+      --muted: rgba(42,28,20,.62);
+      --glass: rgba(255,255,255,.26);
+      --line: rgba(120,85,60,.14);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC","Microsoft YaHei","Noto Sans SC", Arial;
+      color: var(--ink);
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 900px at 18% 10%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 55%),
+        radial-gradient(1000px 800px at 82% 62%, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 62%),
+        linear-gradient(135deg, var(--bg0) 0%, var(--bg1) 52%, #efd8bf 100%);
+    }
+
+    /* subtle paper grain (CSS-only, very light) */
+    .grain{
+      position:fixed; inset:0; pointer-events:none;
+      opacity:.10;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(50,25,10,.035) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(50,25,10,.028) 0 1px, transparent 1px 5px);
+      mix-blend-mode:multiply;
+      filter: blur(.2px);
+      z-index:1;
+    }
+
+    #sky{
+      position:fixed; inset:0;
+      width:100%; height:100%;
+      z-index:0;
+    }
+
+    /* layout: always centered on any device */
+    .ui{
+      position:relative;
+      z-index:2;
+      width:min(1120px, 94vw);
+      height: 100vh;
+      margin:0 auto;
+      padding: 18px 0 16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 52px rgba(30,18,10,.10);
+      backdrop-filter: blur(10px);
+    }
+    .title{
+      font-weight: 950;
+      letter-spacing:.02em;
+      font-size: clamp(16px, 2.6vw, 20px);
+      line-height:1.25;
+    }
+    .subtitle{
+      margin-top:6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+
+    /* Outer ornaments: subtle, high-end */
+    .ornament{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ornament .corner{
+      position:absolute;
+      width: 220px;
+      height: 220px;
+      opacity: .28;
+      filter: blur(.15px);
+    }
+    .ornament .corner::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.85), rgba(255,255,255,0) 40%),
+        radial-gradient(circle at 30% 30%, rgba(255,215,170,.55), rgba(255,215,170,0) 52%),
+        linear-gradient(90deg, rgba(120,85,60,.20), rgba(120,85,60,0) 55%),
+        linear-gradient(180deg, rgba(120,85,60,.20), rgba(120,85,60,0) 55%);
+      border-radius: 26px;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 14px;
+      border: 1px solid rgba(120,85,60,.18);
+      box-shadow: 0 0 34px rgba(255,255,255,.20);
+    }
+    .ornament .corner.tl{ left: 10px; top: 10px; transform: rotate(0deg); }
+    .ornament .corner.tr{ right: 10px; top: 10px; transform: rotate(90deg); }
+    .ornament .corner.bl{ left: 10px; bottom: 10px; transform: rotate(-90deg); }
+    .ornament .corner.br{ right: 10px; bottom: 10px; transform: rotate(180deg); }
+
+    .ornament .sig{
+      position:absolute;
+      right: 18px;
+      bottom: 18px;
+      font-size: 12px;
+      color: rgba(42,28,20,.40);
+      letter-spacing: .08em;
+      opacity: .55;
+    }
+    .ornament .sig::before{
+      content:"";
+      display:inline-block;
+      width: 10px; height: 10px;
+      margin-right: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 65%);
+      box-shadow: 0 0 18px rgba(255,255,255,.30);
+      vertical-align: -1px;
+    }
+
+    .stage-wrap{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .stage{
+      position:relative;
+      width: min(1100px, 94vw);
+      height: min(76vh, 760px);
+      border-radius: 26px;
+      background: rgba(255,255,255,.20);
+      border: 1px solid rgba(120,85,60,.12);
+      box-shadow: 0 26px 76px rgba(30,18,10,.12);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      touch-action:none;
+    }
+
+    /* galaxy core + ribbons (kept subtle) */
+    .stage::before{
+      content:"";
+      position:absolute;
+      left:50%; top:52%;
+      width: 66%;
+      height: 44%;
+      transform: translate(-50%,-50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(closest-side, rgba(255,255,255,.92) 0%, rgba(255,246,235,.66) 34%, rgba(255,210,160,.16) 64%, rgba(255,210,160,0) 100%);
+      filter: blur(1px);
+      opacity:.92;
+      pointer-events:none;
+    }
+    .nebula{
+      position:absolute;
+      left:50%; top:52%;
+      width: 130%;
+      height: 94%;
+      transform: translate(-50%,-50%) rotate(20deg);
+      border-radius: 999px;
+      filter: blur(20px);
+      opacity: .50;
+      background:
+        radial-gradient(closest-side at 22% 40%, rgba(255,195,210,.46), rgba(255,195,210,0) 62%),
+        radial-gradient(closest-side at 70% 60%, rgba(190,225,255,.46), rgba(190,225,255,0) 62%),
+        radial-gradient(closest-side at 50% 50%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%);
+      pointer-events:none;
+    }
+    .nebula.n2{
+      transform: translate(-50%,-50%) rotate(-26deg);
+      opacity:.36;
+      filter: blur(22px);
+    }
+
+    /* 3D viewport */
+    .viewport{ position:absolute; inset:0; perspective: 980px; perspective-origin: 50% 52%; }
+    .universe{
+      position:absolute; inset:0;
+      transform-style: preserve-3d;
+      will-change: transform;
+      --rx: 18deg;
+      --ry: -16deg;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+    }
+
+    /* a faint prolate spheroid wire hint */
+    .wire{
+      position:absolute;
+      left:50%; top:52%;
+      transform-style: preserve-3d;
+      border-radius: 999px;
+      border: 1px solid rgba(120,85,60,.10);
+      box-shadow: 0 0 30px rgba(255,255,255,.12);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .wire.w1{ width: 86%; height: 52%; transform: translate(-50%,-50%) rotateX(76deg) rotateZ(18deg); }
+    .wire.w2{ width: 70%; height: 44%; transform: translate(-50%,-50%) rotateX(66deg) rotateZ(-16deg); opacity:.42; }
+    .wire.w3{ width: 58%; height: 38%; transform: translate(-50%,-50%) rotateX(58deg) rotateZ(32deg); opacity:.36; }
+
+    /* 3D node anchor placed on spheroid surface */
+    .anchor{
+      position:absolute;
+      left:50%; top:52%;
+      transform-style: preserve-3d;
+      transform: translate3d(var(--x), var(--y), var(--z));
+      will-change: transform;
+    }
+
+    /* billboard: cancels universe rotation so always faces viewer */
+    .billboard{
+      transform-style: preserve-3d;
+      transform:
+        rotateY(calc(-1 * var(--ry)))
+        rotateX(calc(-1 * var(--rx)));
+      will-change: transform;
+    }
+
+    /* sphere base (material set by classes) */
+    .sphere{
+      width: var(--s);
+      height: var(--s);
+      border-radius: 999px;
+      position:relative;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+
+      box-shadow:
+        0 26px 70px rgba(30,18,10,.14),
+        0 0 54px rgba(255,255,255,.20);
+      transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+      filter: saturate(1.03);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* shared lighting / rim */
+    .sphere::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 70% 72%, rgba(0,0,0,.10), rgba(0,0,0,0) 55%),
+        radial-gradient(circle at 62% 60%, rgba(0,0,0,.08), rgba(0,0,0,0) 52%),
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.30), rgba(255,255,255,0) 55%);
+      opacity:.85;
+      pointer-events:none;
+      mix-blend-mode:multiply;
+      z-index: 1;
+    }
+    .sphere::after{
+      content:"";
+      position:absolute;
+      inset:-18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0) 65%);
+      opacity:.85;
+      pointer-events:none;
+      z-index: 1;
+    }
+
+    .label{
+      position:relative;
+      z-index:3;
+      font-weight: 950;
+      letter-spacing: .03em;
+      color: rgba(42,28,20,.86);
+      text-align:center;
+      line-height:1.12;
+      padding: 10px 12px;
+      font-size: var(--fs);
+      text-shadow: 0 10px 18px rgba(30,18,10,.10);
+    }
+
+    .sphere:hover{ transform: translateZ(0) scale(1.03); }
+    .sphere:active{ transform: translateZ(0) scale(0.98); }
+
+    .sphere.active{
+      transform: translateZ(0) scale(1.12);
+      box-shadow:
+        0 34px 92px rgba(30,18,10,.18),
+        0 0 70px rgba(255,255,255,.26);
+      filter: saturate(1.08) brightness(1.04);
+    }
+
+    /* --- Material variants --- */
+    .mat-pearl{
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.76) 18%, rgba(255,255,255,.30) 48%, rgba(255,255,255,.14) 66%, rgba(255,255,255,0) 100%),
+        radial-gradient(circle at 60% 70%, rgba(255,215,170,.22), rgba(255,215,170,0) 62%),
+        radial-gradient(circle at 55% 55%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%);
+    }
+    .mat-ice{
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255,255,255,.98) 0%, rgba(235,250,255,.72) 20%, rgba(200,235,255,.26) 48%, rgba(180,220,255,.12) 70%, rgba(180,220,255,0) 100%),
+        radial-gradient(circle at 70% 70%, rgba(120,190,255,.16), rgba(120,190,255,0) 62%),
+        radial-gradient(circle at 52% 52%, rgba(255,255,255,.18), rgba(255,255,255,0) 70%);
+    }
+    .mat-rose{
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255,255,255,.96) 0%, rgba(255,240,245,.70) 18%, rgba(255,205,220,.22) 46%, rgba(255,190,210,.12) 70%, rgba(255,190,210,0) 100%),
+        radial-gradient(circle at 70% 70%, rgba(255,170,190,.18), rgba(255,170,190,0) 60%),
+        linear-gradient(180deg, rgba(255,235,240,.18), rgba(255,255,255,0));
+    }
+    .mat-gold{
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255,255,255,.96) 0%, rgba(255,250,235,.70) 18%, rgba(255,235,200,.22) 46%, rgba(255,220,170,.12) 72%, rgba(255,220,170,0) 100%),
+        radial-gradient(circle at 70% 70%, rgba(255,215,150,.20), rgba(255,215,150,0) 60%),
+        radial-gradient(circle at 56% 46%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%);
+    }
+    .mat-ink{
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.62) 18%, rgba(245,235,220,.22) 48%, rgba(245,235,220,0) 100%),
+        radial-gradient(circle at 58% 55%, rgba(70,35,25,.14), rgba(70,35,25,0) 62%),
+        radial-gradient(circle at 40% 70%, rgba(40,20,10,.10), rgba(40,20,10,0) 60%),
+        radial-gradient(circle at 66% 38%, rgba(70,35,25,.08), rgba(70,35,25,0) 55%);
+    }
+    .mat-aurora{
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,.96) 0%, rgba(245,255,250,.72) 18%, rgba(210,245,255,.22) 50%, rgba(210,245,255,0) 100%),
+        radial-gradient(circle at 72% 60%, rgba(170,255,220,.22), rgba(170,255,220,0) 62%),
+        radial-gradient(circle at 52% 70%, rgba(255,190,230,.16), rgba(255,190,230,0) 62%),
+        linear-gradient(135deg, rgba(170,210,255,.10), rgba(255,255,255,0));
+    }
+    .mat-dusk{
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,.96) 0%, rgba(250,245,255,.70) 18%, rgba(220,205,255,.22) 50%, rgba(220,205,255,0) 100%),
+        radial-gradient(circle at 70% 70%, rgba(165,120,255,.18), rgba(165,120,255,0) 60%),
+        radial-gradient(circle at 55% 52%, rgba(255,170,220,.12), rgba(255,170,220,0) 62%),
+        radial-gradient(circle at 46% 42%, rgba(255,255,255,.14), rgba(255,255,255,0) 72%);
+    }
+
+    /* --- Thin planet rings (few planets) --- */
+    .ring{
+      position:absolute;
+      left: 50%;
+      top: 54%;
+      width: 150%;
+      height: 62%;
+      transform: translate(-50%,-50%) rotate(-18deg);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.40);
+      box-shadow:
+        0 0 22px rgba(255,255,255,.20),
+        inset 0 0 18px rgba(255,255,255,.18);
+      opacity: .68;
+      filter: blur(.1px);
+      z-index: 0;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    .ring::before{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,215,170,.20);
+      opacity: .65;
+    }
+    .ring::after{
+      content:"";
+      position:absolute;
+      inset: 16% 8%;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,0) 66%);
+      opacity: .6;
+      filter: blur(2px);
+    }
+
+    /* tiny background sparks inside stage */
+    .spark{
+      position:absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 0 12px rgba(255,255,255,.40);
+      opacity: .55;
+      animation: tw 5.2s ease-in-out infinite;
+      transform: translate(-50%,-50%);
+      pointer-events:none;
+    }
+    @keyframes tw{
+      0%{ opacity:.14; transform: translate(-50%,-50%) scale(.9); }
+      50%{ opacity:.88; transform: translate(-50%,-50%) scale(1.25); }
+      100%{ opacity:.14; transform: translate(-50%,-50%) scale(.9); }
+    }
+
+    /* modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      z-index:99;
+    }
+    .modal.show{display:grid;}
+    .modal .backdrop{
+      position:absolute; inset:0;
+      background: rgba(30,18,10,.22);
+      backdrop-filter: blur(10px);
+    }
+
+    /* modal theme variables injected per planet */
+    .panel{
+      position:relative;
+      width: min(820px, 92vw);
+      max-width: 92vw;
+      border-radius: 22px;
+      background: var(--modalBg, rgba(255,252,245,.82));
+      border: 1px solid var(--modalBorder, rgba(120,85,60,.18));
+      box-shadow: 0 30px 88px rgba(30,18,10,.26);
+      padding: 16px 16px 14px;
+      overflow: hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: var(--modalTint, radial-gradient(circle at 24% 22%, rgba(255,255,255,.22), rgba(255,255,255,0) 62%));
+      opacity: .88;
+      pointer-events:none;
+    }
+    .panel header{
+      position:relative;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding: 4px 2px 10px;
+      z-index: 2;
+    }
+    .panel .h{
+      font-weight: 980;
+      letter-spacing:.02em;
+      font-size: 20px;
+      color: rgba(42,28,20,.92);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .planet-dot{
+      width: 12px; height: 12px;
+      border-radius: 999px;
+      background: var(--dot, radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 70%));
+      box-shadow: 0 0 18px rgba(255,255,255,.22);
+      flex: 0 0 auto;
+    }
+    .panel button{
+      border:none;
+      cursor:pointer;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(120,85,60,.10);
+      color: rgba(42,28,20,.82);
+      font-weight: 850;
+      position:relative;
+      z-index:2;
+    }
+    .panel button:active{ transform: scale(.98); }
+
+    .panel .body{
+      position:relative;
+      border-radius: 18px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(120,85,60,.14);
+      padding: 14px 14px 16px;
+      color: rgba(42,28,20,.72);
+      line-height: 1.72;
+      font-size: 14px;
+      z-index: 2;
+      max-height: min(64vh, 560px);
+      overflow:auto;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.50);
+      border: 1px solid rgba(120,85,60,.12);
+      box-shadow: 0 8px 18px rgba(30,18,10,.05);
+      font-weight: 850;
+      letter-spacing: .01em;
+      margin: 0 2px;
+      white-space: nowrap;
+    }
+
+    .hint{
+      margin-top: 10px;
+      color: rgba(42,28,20,.62);
+      font-size: 12px;
+      user-select:none;
+      text-align:center;
+    }
+  </style>
+</head>
+<body class=\"page2\">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- subtle outer ornaments (outside the stage box) -->
+  <div class="ornament" aria-hidden="true">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+    <div class="sig">CONSTELLATION</div>
+  </div>
+
+  <div class="ui">
+    <div class="topbar">
+      <div>
+        <div class="title">我眼中的何老师 —— 一个性格小宇宙 ✨</div>
+        <div class="subtitle">
+          使用说明：🫳 轻轻拖拽可旋转银河（带轻微惯性） · ✨ 点击任意星球会弹出对应弹窗（再点弹窗外区域即可关闭）
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" aria-label="梭子宇宙舞台">
+        <div class="nebula"></div>
+        <div class="nebula n2"></div>
+
+        <div class="viewport">
+          <div class="universe" id="universe">
+            <div class="wire w1"></div>
+            <div class="wire w2"></div>
+            <div class="wire w3"></div>
+            <!-- anchors injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">（点击星球看解释 ✨）</div>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="panel" id="panel" role="dialog" aria-modal="true">
+      <header>
+        <div class="h" id="modalTitleWrap">
+          <span class="planet-dot" id="dot"></span>
+          <span id="modalTitle">Node</span>
+        </div>
+        <button id="closeBtn">关上 ( •̀ ω •́ )✧</button>
+      </header>
+      <div class="body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Background starfield (canvas) ----------
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    let W=0,H=0,DPR=1, stars=[];
+    function resizeCanvas(){
+      DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      W = canvas.width = Math.floor(window.innerWidth * DPR);
+      H = canvas.height = Math.floor(window.innerHeight * DPR);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      makeStars();
+    }
+    function makeStars(){
+      const n = Math.floor((window.innerWidth*window.innerHeight)/13000);
+      stars = Array.from({length:n}, ()=>({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        r: (Math.random()*1.8 + 0.6)*DPR,
+        a: Math.random()*0.5 + 0.18,
+        t: Math.random()*Math.PI*2,
+        s: Math.random()*0.6 + 0.25
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      const g = ctx.createRadialGradient(W*0.5,H*0.55, 0, W*0.5,H*0.55, Math.max(W,H)*0.6);
+      g.addColorStop(0,'rgba(255,255,255,0.0)');
+      g.addColorStop(1,'rgba(40,20,10,0.06)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+
+      for(const st of stars){
+        st.t += 0.008*st.s;
+        const tw = (Math.sin(st.t)+1)/2;
+        const alpha = st.a*(0.55 + 0.9*tw);
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r*(0.85+0.4*tw), 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // ---------- Universe ----------
+    const universe = document.getElementById('universe');
+    const stage = document.getElementById('stage');
+
+    const NODES = [
+      "博学","坚定","友善","温柔","好看","洞察","实践","马克思主义","风度翩翩","干净",
+      "有趣","包容","热爱","可爱","共情","审美力","守护","智慧","负责","青春感","真诚"
+    ];
+
+    const EXPLAIN = {
+      "博学": `老师对<span class="pill">政治经济学</span>有我并不能看到其边界的认识，更是喜欢<span class="pill">广博</span>地接纳各种各样知识的人。无论是经济学里的其他细分领域，还是其他社会科学学科，抑或是乐理、骑好摩托、踢好足球的方法，老师都有自己的<span class="pill">见解</span>。`,
+      "坚定": `即使老师面临各种各样的<span class="pill">现实约束</span>，仍然从未偏离自己对于“<span class="pill">做研究应有意义</span>”的<span class="pill">基本判断</span>。`,
+      "友善": `老师对待任何人都可以先拿出一颗<span class="pill">热乎乎红彤彤</span>的<span class="pill">友善</span>的心，无论对方的学识、位置、个性。`,
+      "温柔": `老师总是一个<span class="pill">温柔</span>的大帅哥。<span class="pill">温柔</span>不仅流淌在您的<span class="pill">语气语调</span>里，更在于您看待任何事，首先是<span class="pill">温柔</span>地<span class="pill">放下身段</span>寻其<span class="pill">优点</span>，而非高傲地批判。`,
+      "好看": `老师作为<span class="pill">经院男神</span>，颜值可是超级能打的，那可是经过超多同学、巨多老师的<span class="pill">权威认证</span>！！`,
+      "洞察": `<span class="pill">透过现象看本质</span>，这句话我在您身上看到了太多太多次，并不比在看原著时<span class="pill">顿悟</span>到这句话的次数少！咱们的论文题目是，课堂上的讲解是(农民工是不是无产阶级...)，您偶然说出的对某件事情的评论更会让这种<span class="pill">洞察力</span>悄悄露头(海淀政治题)。`,
+      "实践": `老师总在强调，要做对<span class="pill">现实</span>真正<span class="pill">有意义</span>的研究。这样的题目常常让我在修改代码中感到虚浮的时刻，能回想起<span class="pill">现实</span>中真真切切存在的现象，并得到一种<span class="pill">脚踏实地</span>的<span class="pill">意义感</span>。`,
+      "马克思主义": `我看到的学习(或装作学习？或以此牟利而非以此为<span class="pill">信念</span>？)<span class="pill">马克思主义</span>的人很多，我真正认同是<span class="pill">马克思主义</span>者的人却太少。我的老师一定是我心里悄咪咪认同的，真正的<span class="pill">马克思主义</span>者中，对我<span class="pill">影响</span>最最大的一位。`,
+      "风度翩翩": `无论是上课，还是做讲座主持人，亦或仅仅是某次学院典礼上去搀扶年纪很大的老教师上台，我的老师总是那样<span class="pill">风度翩翩</span>，让我想起起风时的<span class="pill">兰花</span>。`,
+      "干净": `老师在大部分时间总是那样<span class="pill">干干净净</span>的，那样<span class="pill">整整齐齐</span>的，让我看到您对事物方方面面的<span class="pill">掌控</span>和<span class="pill">秩序</span>。偶尔的并不干净，只让我看到您在那一小段时间的，因为认真负责而带来的疲惫。`,
+      "有趣": `老师对各种各样的事物都有有趣的<span class="pill">好奇心</span>。每当您显现出对某件新事物的好奇时，您<span class="pill">亮亮的眼睛</span>总让我有一种错觉，仿佛您是只比我大一丁丁点的<span class="pill">大哥哥</span>。`,
+      "包容": `老师对人的<span class="pill">接纳度</span>真的很高。无论我处在什么阶段，无论表达成熟与否，您总能<span class="pill">耐心</span>听完，再慢慢<span class="pill">引导</span>。甚至当我去读别的学科、探索别的兴趣时，您也给我<span class="pill">空间</span>，让我可以按照自己的<span class="pill">节奏成长</span>。`,
+      "热爱": `老师对学术、对表达、对生活都有<span class="pill">热度</span>。讨论问题时的兴奋，讲课时的<span class="pill">专注</span>，弹吉他时的<span class="pill">投入</span>，都是真正<span class="pill">沉浸</span>其中才会有的样子。那种热爱的<span class="pill">感染力</span>是很强大的，点亮的不仅仅是您自己，也照亮了看到您的太多人。`,
+      "可爱": `可爱不仅仅是“可爱”这个语词本身的意思，更是老师本身就是一个太<span class="pill">值得爱</span>的可爱的人。老师时而出现的<span class="pill">连珠妙语</span>很可爱，老师对待学生的<span class="pill">神态</span>很可爱，老师作为一个集合了这样多可爱的品质的整体的人更是超级可爱的。`,
+      "共情": `老师总能站在别人的<span class="pill">处境</span>里思考问题。无论是近在您身边的学生们，还是物理距离近、真正了解却不容易的外卖小哥、快递员，亦或是某一个生活中距离远、但又确实需要研究的群体，您都会带着一种对人的<span class="pill">理解与体察</span>来了解。这常常让我感到，您不仅本身是一个<span class="pill">有温度</span>的人，做的研究更是<span class="pill">有温度</span>的研究。`,
+      "审美力": `老师的<span class="pill">审美力</span>真的很强。从<span class="pill">课堂结构</span>到<span class="pill">表达节奏</span>，从参考书目到研究题目，老师的<span class="pill">审美力</span>总是那么在线，您选中的事物总是那么有品位。看您选中的事物，我总是有和看到一本好书一样的感觉——那可是很有品味的<span class="pill">何老师严选</span>！`,
+      "守护": `老师对学生有一种很温和的<span class="pill">守护感</span>。关键节点上的<span class="pill">支持</span>、情绪波动时的<span class="pill">察觉</span>、发自内心的一句<span class="pill">肯定</span>，都让我知道自己不是孤身一人往前走，都让我在无数个“不显著”的时刻，还有继续推进研究的<span class="pill">勇气和信心</span>。`,
+      "智慧": `老师的智慧既是不必言说的事实，也常常在一句句话、一次次表达中显露出来。课堂上谈概念时，您会把复杂的问题<span class="pill">抽丝剥茧</span>，落到<span class="pill">最核心的结构</span>；向您请教问题时，您也总是能把我完全不能理解的句子，用最易懂又完全不失<span class="pill">本原意义</span>的话阐述出来。`,
+      "负责": `老师的<span class="pill">负责</span>，是会把别人的事轻轻放进自己生活里，放在自己心上的那种<span class="pill">负责</span>。论文进度您会记着，读书安排您会想着，我需要各样的帮助，您都会尽您所能地帮到我。我想如果只用一个词语形容您的责任心在我心中的感受，那一定是“<span class="pill">安心</span>”。在您这里，我总感到<span class="pill">踏实</span>。看起来再困难的问题，在您身边我都想去，也敢去试一试。`,
+      "青春感": `在老师的身上，我常常看到在其他老师身上看不到的<span class="pill">青春感</span>。我想那可能是老师对新事物永远有那么多<span class="pill">好奇心</span>，永远<span class="pill">热爱</span>各种各样美的事物而带来的吧！即使是实际年龄上比您年轻得多的老师，我都极少在这些老师的身上看到这种<span class="pill">活力</span>。`,
+      "真诚": `真诚不仅仅写在您<span class="pill">亮晶晶</span>的眼睛里，更会在您做的事情里自然而然地显露出来。我在身边太多人的身上，只看到热情背后的<span class="pill">客套和疏离</span>；可在您的身上，无论热情还是平静，无论是在做什么事情还是仅仅在随便地说一两句话，我总能感到<span class="pill">从内心流淌</span>出来的真诚。`
+    };
+
+    const MATERIALS = {
+      "mat-pearl": {
+        cls: "mat-pearl",
+        modalBg: "rgba(255, 253, 248, 0.88)",
+        modalBorder: "rgba(150, 105, 75, 0.22)",
+        modalTint: "radial-gradient(circle at 22% 18%, rgba(255,255,255,.36), rgba(255,255,255,0) 58%), radial-gradient(circle at 76% 70%, rgba(255,215,170,.18), rgba(255,215,170,0) 62%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(255,215,170,.65) 40%, rgba(255,215,170,0) 70%)"
+      },
+      "mat-ice": {
+        cls: "mat-ice",
+        modalBg: "rgba(248, 254, 255, 0.88)",
+        modalBorder: "rgba(90, 150, 190, 0.26)",
+        modalTint: "radial-gradient(circle at 22% 18%, rgba(235,250,255,.42), rgba(235,250,255,0) 60%), radial-gradient(circle at 78% 72%, rgba(120,190,255,.16), rgba(120,190,255,0) 66%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(120,190,255,.55) 42%, rgba(120,190,255,0) 72%)"
+      },
+      "mat-rose": {
+        cls: "mat-rose",
+        modalBg: "rgba(255, 248, 252, 0.88)",
+        modalBorder: "rgba(185, 95, 125, 0.26)",
+        modalTint: "radial-gradient(circle at 24% 18%, rgba(255,240,245,.44), rgba(255,240,245,0) 60%), radial-gradient(circle at 76% 70%, rgba(255,170,190,.16), rgba(255,170,190,0) 66%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(255,170,190,.55) 44%, rgba(255,170,190,0) 74%)"
+      },
+      "mat-gold": {
+        cls: "mat-gold",
+        modalBg: "rgba(255, 252, 244, 0.88)",
+        modalBorder: "rgba(175, 125, 70, 0.26)",
+        modalTint: "radial-gradient(circle at 22% 18%, rgba(255,250,235,.46), rgba(255,250,235,0) 62%), radial-gradient(circle at 76% 70%, rgba(255,215,150,.16), rgba(255,215,150,0) 66%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(255,215,150,.55) 44%, rgba(255,215,150,0) 74%)"
+      },
+      "mat-ink": {
+        cls: "mat-ink",
+        modalBg: "rgba(255, 252, 246, 0.88)",
+        modalBorder: "rgba(120, 85, 60, 0.24)",
+        modalTint: "radial-gradient(circle at 22% 18%, rgba(255,255,255,.30), rgba(255,255,255,0) 60%), radial-gradient(circle at 76% 70%, rgba(70,35,25,.10), rgba(70,35,25,0) 66%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(70,35,25,.40) 44%, rgba(70,35,25,0) 74%)"
+      },
+      "mat-aurora": {
+        cls: "mat-aurora",
+        modalBg: "rgba(248, 255, 252, 0.88)",
+        modalBorder: "rgba(85, 160, 150, 0.26)",
+        modalTint: "radial-gradient(circle at 24% 18%, rgba(245,255,250,.46), rgba(245,255,250,0) 62%), radial-gradient(circle at 76% 70%, rgba(170,255,220,.16), rgba(170,255,220,0) 66%), radial-gradient(circle at 58% 72%, rgba(255,190,230,.10), rgba(255,190,230,0) 66%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(170,255,220,.55) 44%, rgba(170,255,220,0) 74%)"
+      },
+      "mat-dusk": {
+        cls: "mat-dusk",
+        modalBg: "rgba(252, 249, 255, 0.88)",
+        modalBorder: "rgba(125, 95, 175, 0.26)",
+        modalTint: "radial-gradient(circle at 22% 18%, rgba(250,245,255,.46), rgba(250,245,255,0) 62%), radial-gradient(circle at 78% 70%, rgba(165,120,255,.14), rgba(165,120,255,0) 66%), radial-gradient(circle at 56% 56%, rgba(255,170,220,.08), rgba(255,170,220,0) 70%)",
+        dot: "radial-gradient(circle, rgba(255,255,255,.95), rgba(165,120,255,.55) 44%, rgba(165,120,255,0) 74%)"
+      }
+    };
+
+    const WORD_MATERIAL_OVERRIDE = {
+      "智慧": "mat-ice",
+      "审美力": "mat-rose"
+    };
+
+    const RING_WORDS = new Set(["风度翩翩","守护","热爱","真诚"]);
+
+    const modal = document.getElementById('modal');
+    const panel = document.getElementById('panel');
+    const dot = document.getElementById('dot');
+    const backdrop = document.getElementById('backdrop');
+    const closeBtn = document.getElementById('closeBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    let activeSphere = null;
+
+    function r(min,max){return Math.random()*(max-min)+min;}
+
+    function fibonacciPoints(n){
+      const pts=[];
+      const golden = Math.PI*(3 - Math.sqrt(5));
+      for(let i=0;i<n;i++){
+        const y = 1 - (i/(n-1))*2;
+        const radius = Math.sqrt(1 - y*y);
+        const theta = golden*i;
+        const x = Math.cos(theta)*radius;
+        const z = Math.sin(theta)*radius;
+        pts.push({x,y,z});
+      }
+      return pts;
+    }
+
+    function pickMaterialsInOrder(count){
+      const keys = Object.keys(MATERIALS);
+      for(let i=keys.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [keys[i], keys[j]] = [keys[j], keys[i]];
+      }
+      const result=[];
+      for(let i=0;i<count;i++){
+        let pick = keys[i % keys.length];
+        if(i>0 && pick === result[i-1]) pick = keys[(i+1) % keys.length];
+        result.push(pick);
+      }
+      return result;
+    }
+
+    function setModalTheme(materialKey){
+      const theme = MATERIALS[materialKey] || MATERIALS["mat-pearl"];
+      panel.style.setProperty('--modalBg', theme.modalBg);
+      panel.style.setProperty('--modalBorder', theme.modalBorder);
+      panel.style.setProperty('--modalTint', theme.modalTint);
+      dot.style.background = theme.dot;
+    }
+
+    function sizeModalToContent(){
+      requestAnimationFrame(()=>{
+        panel.style.height = "auto";
+        const maxH = Math.min(window.innerHeight * 0.82, 760);
+        const h = panel.getBoundingClientRect().height;
+        if(h > maxH) panel.style.height = maxH + "px";
+      });
+    }
+
+    function inject(){
+      [...universe.querySelectorAll('.anchor,.spark')].forEach(el=>el.remove());
+
+      const rect = stage.getBoundingClientRect();
+      const a = rect.width * 0.28;
+      const b = rect.height * 0.18;
+      const c = rect.width * 0.36;
+
+      const pts = fibonacciPoints(NODES.length);
+      const mapped = pts.map((p, i)=>{
+        const jx = r(-0.05, 0.05), jy = r(-0.05, 0.05), jz = r(-0.05, 0.05);
+        const x = (p.x + jx) * a;
+        const y = (p.y + jy) * b;
+        const z = (p.z + jz) * c;
+        return {i, x, y, z};
+      }).sort((u,v)=>u.z - v.z);
+
+      const baseMats = pickMaterialsInOrder(NODES.length);
+
+      mapped.forEach((m, idx)=>{
+        const label = NODES[m.i];
+
+        const anchor = document.createElement('div');
+        anchor.className = 'anchor';
+        anchor.style.setProperty('--x', `${m.x}px`);
+        anchor.style.setProperty('--y', `${m.y}px`);
+        anchor.style.setProperty('--z', `${m.z}px`);
+        anchor.style.zIndex = String(1000 + Math.floor(m.z));
+
+        const billboard = document.createElement('div');
+        billboard.className = 'billboard';
+
+        const sphere = document.createElement('div');
+
+        let matKey = WORD_MATERIAL_OVERRIDE[label] || baseMats[idx];
+        const mat = MATERIALS[matKey] ? matKey : "mat-pearl";
+
+        sphere.className = 'sphere ' + MATERIALS[mat].cls;
+        sphere.dataset.material = mat;
+
+        const rr = Math.random();
+        let s = 108, fs = 14;
+        if(rr > 0.83){ s = 136; fs = 15; }
+        else if(rr > 0.45){ s = 118; fs = 14; }
+        else { s = 94; fs = 13; }
+        s += Math.round(r(-6, 6));
+        sphere.style.setProperty('--s', s+'px');
+        sphere.style.setProperty('--fs', fs+'px');
+
+        sphere.style.backgroundPosition = `${Math.floor(r(0, 60))}% ${Math.floor(r(0, 60))}%`;
+        sphere.style.filter = `saturate(${r(1.00,1.12).toFixed(2)}) brightness(${r(0.98,1.06).toFixed(2)})`;
+
+        if(RING_WORDS.has(label)){
+          const ring = document.createElement('div');
+          ring.className = 'ring';
+          ring.style.transform = `translate(-50%,-50%) rotate(${Math.round(r(-26,-10))}deg)`;
+          sphere.appendChild(ring);
+        }
+
+        const labelEl = document.createElement('div');
+        labelEl.className = 'label';
+        labelEl.textContent = label;
+
+        sphere.appendChild(labelEl);
+        billboard.appendChild(sphere);
+        anchor.appendChild(billboard);
+        universe.appendChild(anchor);
+
+                // Prevent stage drag from stealing taps on planets (mobile-friendly)
+        sphere.addEventListener('pointerdown', (e)=>{
+          e.stopPropagation();
+        });
+
+sphere.addEventListener('click', (e)=>{
+          e.stopPropagation();
+          if(activeSphere) activeSphere.classList.remove('active');
+          activeSphere = sphere;
+          activeSphere.classList.add('active');
+
+          const materialKey = sphere.dataset.material || "mat-pearl";
+          setModalTheme(materialKey);
+
+          modalTitle.textContent = label;
+          modalBody.innerHTML = `<p style="margin:0">${EXPLAIN[label] || "（这里是解释内容）"}</p><div style="margin-top:10px;font-size:12px;color:rgba(42,28,20,.55);text-align:right;">✨( ˶’ᵕ’˶ )</div>`;
+
+          modal.classList.add('show');
+          modal.setAttribute('aria-hidden','false');
+
+          sizeModalToContent();
+        });
+      });
+
+      const sparkCount = Math.floor((rect.width*rect.height)/20000);
+      for(let i=0;i<sparkCount;i++){
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.left = r(8, 92) + '%';
+        s.style.top  = r(10, 90) + '%';
+        s.style.animationDuration = r(3.6, 6.6)+'s';
+        s.style.animationDelay = r(0, 2.0)+'s';
+        s.style.opacity = r(0.18, 0.70);
+        universe.appendChild(s);
+      }
+    }
+
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+      if(activeSphere) activeSphere.classList.remove('active');
+      activeSphere = null;
+    }
+    backdrop.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    let dragging=false, lastX=0,lastY=0;
+    let rx=18, ry=-16;
+    let vx=0, vy=0;
+    let raf=null;
+
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+    function apply(){
+      universe.style.setProperty('--rx', rx+'deg');
+      universe.style.setProperty('--ry', ry+'deg');
+      universe.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+
+    function tick(){
+      ry += vy;
+      rx += vx;
+      vx *= 0.92;
+      vy *= 0.92;
+      rx = clamp(rx, -30, 55);
+      if(Math.abs(vx)+Math.abs(vy) < 0.03){
+        vx=vy=0; raf=null; return;
+      }
+      apply();
+      raf = requestAnimationFrame(tick);
+    }
+
+    stage.addEventListener('pointerdown', (e)=>{
+      dragging=true;
+      lastX=e.clientX; lastY=e.clientY;
+      stage.setPointerCapture(e.pointerId);
+      vx=vy=0;
+      if(raf){ cancelAnimationFrame(raf); raf=null; }
+    });
+    stage.addEventListener('pointermove', (e)=>{
+      if(!dragging) return;
+      const dx = e.clientX-lastX;
+      const dy = e.clientY-lastY;
+      lastX=e.clientX; lastY=e.clientY;
+
+      const dRy = dx*0.16;
+      const dRx = -dy*0.12;
+
+      ry += dRy;
+      rx = clamp(rx + dRx, -30, 55);
+
+      vy = dRy;
+      vx = dRx;
+
+      apply();
+    });
+    stage.addEventListener('pointerup', (e)=>{
+      dragging=false;
+      stage.releasePointerCapture(e.pointerId);
+      if(Math.abs(vx)+Math.abs(vy) > 0.06){
+        raf = requestAnimationFrame(tick);
+      }
+    });
+    stage.addEventListener('pointercancel', ()=>{ dragging=false; });
+
+    window.addEventListener('resize', ()=>{
+      resizeCanvas();
+      inject();
+      apply();
+      sizeModalToContent();
+    });
+
+    resizeCanvas();
+    draw();
+    inject();
+    apply();
+  </script>
+
+<!-- ====== 音乐播放（可自动播放；如被浏览器拦截，会提示轻点开启）====== -->
+<style>
+  .musicHint {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.20);
+    border: 1px solid rgba(255,255,255,.26);
+    backdrop-filter: blur(10px);
+    color: rgba(255,255,255,.92);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .02em;
+    box-shadow: 0 18px 60px rgba(0,0,0,.18);
+    display: none;
+    user-select: none;
+  }
+  body.page2 .musicHint {
+    color: rgba(42,28,20,.84);
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(120,85,60,.16);
+  }
+</style>
+
+<audio id="bgm" preload="auto" loop playsinline>
+  <source src="新岁微光.mp3" type="audio/mpeg" />
+</audio>
+<div class="musicHint" id="musicHint">🎧 轻点屏幕开启配乐 (๑•̀ㅂ•́)و✧</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = "gift_music_target";
+  const audio = document.getElementById("bgm");
+  const hint  = document.getElementById("musicHint");
+
+  function showHint(){ if(hint) hint.style.display = "inline-flex"; }
+  function hideHint(){ if(hint) hint.style.display = "none"; }
+
+  async function tryAutoPlay() {
+    if(!audio) return;
+    audio.volume = 0.72;
+    audio.muted = false;
+    try {
+      await audio.play();
+      hideHint();
+    } catch(e1) {
+      try {
+        audio.muted = true;
+        await audio.play();
+        showHint();
+      } catch(e2) {
+        showHint();
+      }
+    }
+  }
+
+  function unlock() {
+    if(!audio) return;
+    audio.muted = false;
+    audio.volume = 0.72;
+    audio.play().catch(()=>{});
+    hideHint();
+    window.removeEventListener("pointerdown", unlock, true);
+    window.removeEventListener("touchstart", unlock, true);
+    window.removeEventListener("click", unlock, true);
+  }
+
+  const target = sessionStorage.getItem(STORAGE_KEY);
+  if(target && audio && audio.querySelector("source")) {
+    const srcEl = audio.querySelector("source");
+    if(srcEl.getAttribute("src") !== target) {
+      srcEl.setAttribute("src", target);
+      audio.load();
+    }
+    sessionStorage.removeItem(STORAGE_KEY);
+  }
+
+  tryAutoPlay();
+
+  window.addEventListener("pointerdown", unlock, true);
+  window.addEventListener("touchstart", unlock, true);
+  window.addEventListener("click", unlock, true);
+
+  // page2: no-op
+  const nextBtn = document.getElementById("nextBtn");
+  function markNextTrack(){  }
+  if(nextBtn) {
+    nextBtn.addEventListener("click", markNextTrack, true);
+    nextBtn.addEventListener("pointerdown", markNextTrack, true);
+    nextBtn.addEventListener("touchstart", markNextTrack, true);
+  }
+})();
+</script>
+
+</body>
+</html>
